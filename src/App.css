@@ -1,0 +1,222 @@
+:root {
+  --bg: #0f1116;
+  --panel: #151822;
+  --panel2: #12141b;
+  --text: #e7e9ee;
+  --muted: #a8b0c0;
+  --accent: #4a90e2;
+  --danger: #e05d5d;
+  --border: #262b36;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr 300px;
+  height: 100vh;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+}
+
+.panel.left {
+  background: var(--panel);
+}
+
+.panel.center {
+  background: var(--panel2);
+}
+
+.panel.right {
+  background: var(--panel);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title { font-weight: 700; }
+.subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+
+.todoList {
+  padding: 8px 8px 0;
+  overflow-y: auto;
+  gap: 6px;
+}
+
+.todoItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: #161a25;
+}
+.todoItem.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.todoText { font-size: 14px; }
+
+.todoActions .iconBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-left: 4px;
+  cursor: pointer;
+}
+.iconBtn:hover { border-color: #3a4153; }
+.iconBtn.danger { color: var(--danger); }
+
+.adder, .nudgeBox {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.input {
+  width: 100%;
+  background: #10131a;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 8px;
+}
+.input:focus { border-color: #3a4153; }
+
+.btn {
+  background: #2a3142;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.btn:hover { background: #31384b; }
+
+.btn.primary {
+  background: var(--accent);
+  border-color: #377bd1;
+  color: white;
+}
+.btn.primary:hover { background: #3f86e0; }
+
+.btn.danger {
+  background: var(--danger);
+  border-color: #c74e4e;
+  color: white;
+}
+.btn.danger:hover { background: #cc5555; }
+
+.outputArea {
+  flex: 1;
+  padding: 12px;
+  overflow: auto;
+}
+
+.outputText {
+  background: #0d0f14;
+  border: 1px solid var(--border);
+  color: #e8eaf1;
+  padding: 14px;
+  border-radius: 8px;
+  min-height: 300px;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+.hint { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+/* Nudge History Styles */
+.nudgeHistory {
+  flex: 1;
+  padding: 12px;
+  overflow: auto;
+}
+
+.noNudges {
+  color: var(--muted);
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+
+.nudgeList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nudgeItem {
+  background: #161a25;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  animation: nudgeSlideIn 0.3s ease-out;
+}
+
+@keyframes nudgeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nudgeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.nudgeNumber {
+  background: var(--accent);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nudgeTime {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nudgeText {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.nudgeStatus {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
